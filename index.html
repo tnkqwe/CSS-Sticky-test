@@ -1,0 +1,185 @@
+<html>
+    <header>
+
+    </header>
+
+    <style>
+        :root {
+            font-size: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        main, body, section {
+            overflow: visible;
+            width: 100%;
+        }
+
+        .top_blur {
+            position: relative;
+            height: 100vh;
+            top: 0;
+            z-index: 100;
+            background-image: url("https://i.imgur.com/l1kYb05.jpg");
+            background-size: 120%;
+            background-position: center;
+            background-attachment: fixed;
+            filter: blur(1rem);
+        }
+
+        .top_blur img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            filter: blur(1rem);
+        }
+
+        .sticky {
+            position: sticky;
+            top: 100vh;
+            height: 0;
+        }
+
+        .sticky--big  {
+            z-index: 50;
+        }
+
+        .sticky--big .sticky__img img  {
+            transform: scale(1.2);
+        }
+
+        .sticky__img {
+            position: absolute;
+            bottom: 100%;
+            overflow: hidden;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .sticky__img img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .intro__big_text {
+            overflow: visible;
+            padding: 50vh 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.2vw;
+        }
+
+        .intro__big_text > span {
+            position: sticky;
+            top: 0;
+            font-size: 10vw;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            --offset: 5vw;
+            padding-top: calc(var(--offset) * var(--index));
+            top: calc(50vh + var(--offset) * var(--index) * -1);
+            transform: translate(0, -5vw);
+            filter: drop-shadow(0 0 2rem black);
+        }
+
+        .intro__big_text > span.space {
+            width: 3vw;
+        }
+
+        .white_content {
+            background: white;
+            min-height: 100vh;
+            position: relative;
+            z-index: 100;
+        }
+
+        .window {
+            background: rgba(255, 255, 255, 0.8);
+            height: 150vh;
+            position: relative;
+            z-index: 100;
+        }
+
+        .window__back {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .window__back::after,
+        .window__back::before {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 10vh;
+            position: absolute;
+            left: 0;
+            background: white;
+        }
+
+        .window__back::after {
+            top: 0;
+        }
+
+        .window__back::before {
+            bottom: 0;
+        }
+    </style>
+
+    <body>
+        <main>
+            <section class="top_blur">
+                <!-- <img src="https://i.imgur.com/l1kYb05.jpg" alt=""> -->
+            </section>
+
+            <section class="sticky">
+                <div class="sticky__img">
+                    <img src="https://i.imgur.com/l1kYb05.jpg" alt="">
+                </div>
+            </section>
+
+            <section class="intro">
+                <div class="intro__big_text">
+                    <span style="--index: 0">H</span>
+                    <span style="--index: 1">E</span>
+                    <span style="--index: 2">L</span>
+                    <span style="--index: 3">L</span>
+                    <span style="--index: 4">O</span>
+                    <span style="--index: 5" class="space"></span>
+                    <span style="--index: 6">W</span>
+                    <span style="--index: 7">O</span>
+                    <span style="--index: 8">R</span>
+                    <span style="--index: 9">L</span>
+                    <span style="--index: 10">D</span>
+                </div> 
+            </section>
+
+            <section class="white_content">
+                Some content...
+            </section>
+
+            <section class="sticky sticky--big">
+                <div class="sticky__img">
+                    <img src="https://i.imgur.com/l1kYb05.jpg" alt="">
+                </div>
+            </section>
+
+            <section class="window">
+                <div class="window__back"></div>
+            </section>
+
+            <section class="white_content">
+                Some content...
+            </section>
+        </main>
+    </body>
+</html>
